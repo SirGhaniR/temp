@@ -48,10 +48,17 @@ Route::middleware('auth')->group(function () {
         Route::delete('/partners/{partner}', [PartnerController::class, 'destroy'])->name('partners.destroy');
 
         Route::get('/curriculum-table', [CurriculumController::class, 'index'])->name('curriculum-table.index');
+
         Route::get('/curriculum-table/grades/{grade}', [CurriculumController::class, 'editGrade'])->name('curriculum-table.grades.edit');
         Route::post('/curriculum-table/grades/{grade}', [CurriculumController::class, 'updateGrade'])->name('curriculum-table.grades.update');
+
         Route::get('/curriculum-table/semesters/{semester}', [CurriculumController::class, 'editSemester'])->name('curriculum-table.semesters.edit');
         Route::post('/curriculum-table/semesters/{semester}', [CurriculumController::class, 'updateSemester'])->name('curriculum-table.semesters.update');
+        Route::post('/curriculum-table/semesters/{semester}/modules', [CurriculumController::class, 'storeModule'])->name('curriculum-table.modules.store');
+
+        Route::get('/curriculum-table/modules/{module}/edit', [CurriculumController::class, 'editModule'])->name('curriculum-table.modules.edit');
+        Route::post('/curriculum-table/modules/{module}', [CurriculumController::class, 'updateModule'])->name('curriculum-table.modules.update');
+        Route::delete('/curriculum-table/modules/{module}', [CurriculumController::class, 'destroyModule'])->name('curriculum-table.modules.destroy');
     });
 });
 

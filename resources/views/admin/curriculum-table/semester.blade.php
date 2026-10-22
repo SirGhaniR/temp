@@ -42,10 +42,54 @@
     </div>
   </form>
 
-  <div class="mt-10">
+  <div class="mt-10 flex items-center justify-between">
     <h2 class="text-sm font-semibold uppercase tracking-widest text-muted">
       Modules ({{ $semester->modules->count() }})
     </h2>
-    <p class="mt-2 text-xs text-muted">Module editing comes in the next batch.</p>
+
+    <form method="POST" action="{{ route('admin.curriculum-table.modules.store', $semester) }}">
+      @csrf
+      <button class="rounded-lg border border-border px-3 py-1.5 text-xs text-white transition hover:border-white/40"
+        type="submit">
+        + Add module
+      </button>
+    </form>
+  </div>
+
+  <div class="mt-4 space-y-3">
+    @forelse ($semester->modules as $module)
+      <div class="surface-card flex items-start gap-4 p-5">
+        <div class="flex-1">
+          <p class="text-sm font-semibold text-white">{{ $module->title }}</p>
+          @if ($module->description)
+            <p class="mt-1 line-clamp-2 text-xs text-muted">{{ $module->description }}</p>
+          @endif
+        </div>
+
+        <p class="text-xs text-muted">Order {{ $module->order }}</p>
+
+        <div class="flex items-center gap-2">
+          <a class="rounded-lg border border-border px-3 py-1.5 text-xs text-white hover:border-white/40"
+            href="{{ route('admin.curriculum-table.modules.edit', $module) }}">
+            Edit
+          </a>
+
+          <form method="POST" action="{{ route('admin.curriculum-table.modules.destroy', $module) }}"
+            onsubmit="return confirm('Delete this module?');">
+            @csrf
+            @method('DELETE')
+            <button
+              class="rounded-lg border border-red-500/40 px-3 py-1.5 text-xs text-red-300 hover:border-red-400 hover:bg-red-500/10"
+              type="submit">
+              Delete
+            </button>
+          </form>
+        </div>
+      </div>
+    @empty
+      <div class="surface-card p-6 text-sm text-muted">
+        No modules yet. Click "+ Add module" to create one.
+      </div>
+    @endforelse
   </div>
 @endsection
