@@ -1,5 +1,6 @@
 <?php
 
+use App\Http\Controllers\Admin\CurriculumController;
 use App\Http\Controllers\Admin\CurriculumItemController;
 use App\Http\Controllers\Admin\DashboardController;
 use App\Http\Controllers\Admin\PartnerController;
@@ -45,6 +46,12 @@ Route::middleware('auth')->group(function () {
         Route::get('/partners/{partner}/edit', [PartnerController::class, 'edit'])->name('partners.edit');
         Route::post('/partners/{partner}', [PartnerController::class, 'update'])->name('partners.update');
         Route::delete('/partners/{partner}', [PartnerController::class, 'destroy'])->name('partners.destroy');
+
+        Route::get('/curriculum-table', [CurriculumController::class, 'index'])->name('curriculum-table.index');
+        Route::get('/curriculum-table/grades/{grade}', [CurriculumController::class, 'editGrade'])->name('curriculum-table.grades.edit');
+        Route::post('/curriculum-table/grades/{grade}', [CurriculumController::class, 'updateGrade'])->name('curriculum-table.grades.update');
+        Route::get('/curriculum-table/semesters/{semester}', [CurriculumController::class, 'editSemester'])->name('curriculum-table.semesters.edit');
+        Route::post('/curriculum-table/semesters/{semester}', [CurriculumController::class, 'updateSemester'])->name('curriculum-table.semesters.update');
     });
 });
 
