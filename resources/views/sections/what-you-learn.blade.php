@@ -22,6 +22,11 @@
             </div>
           @endforeach
         </div>
+
+        <a class="mt-6 inline-block text-xs text-white underline underline-offset-4 hover:opacity-80"
+          href="{{ route('curriculum') }}">
+          View full curriculum →
+        </a>
       </div>
     </div>
   </div>

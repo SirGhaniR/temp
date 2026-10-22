@@ -7,11 +7,13 @@ use App\Http\Controllers\Admin\PartnerController;
 use App\Http\Controllers\Admin\StatController;
 use App\Http\Controllers\Admin\TimelineCardController;
 use App\Http\Controllers\Admin\WhyChooseCardController;
+use App\Http\Controllers\CurriculumPageController;
 use App\Http\Controllers\HomeController;
 use App\Http\Controllers\JoinController;
 use Illuminate\Support\Facades\Route;
 
 Route::get('/', HomeController::class)->name('home');
+Route::get('/curriculum', [CurriculumPageController::class, 'index'])->name('curriculum');
 
 Route::post('/join', [JoinController::class, 'store'])
     ->middleware('throttle:5,1')
