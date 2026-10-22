@@ -15,6 +15,7 @@ class DatabaseSeeder extends Seeder
             CurriculumItemSeeder::class,
             TimelineCardSeeder::class,
             PartnerSeeder::class,
+            CurriculumTableSeeder::class,
         ]);
     }
 }
