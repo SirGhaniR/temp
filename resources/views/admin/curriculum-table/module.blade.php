@@ -3,6 +3,15 @@
 @section('title', 'Edit Module')
 
 @section('content')
+  @include('admin.partials.breadcrumb', [
+      'items' => [
+          ['label' => 'Admin', 'url' => route('admin.index')],
+          ['label' => 'Curriculum Table', 'url' => route('admin.curriculum-table.index')],
+          ['label' => 'Semester', 'url' => route('admin.curriculum-table.semesters.edit', $module->semester)],
+          ['label' => 'Module'],
+      ],
+  ])
+
   <div class="flex items-center justify-between">
     <div>
       <p class="text-xs uppercase tracking-widest text-muted">

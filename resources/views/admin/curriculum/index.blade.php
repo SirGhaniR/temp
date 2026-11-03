@@ -3,6 +3,10 @@
 @section('title', 'Curriculum')
 
 @section('content')
+  @include('admin.partials.breadcrumb', [
+      'items' => [['label' => 'Admin', 'url' => route('admin.index')], ['label' => 'Curriculum Cards']],
+  ])
+
   <div class="flex items-center justify-between">
     <div>
       <h1 class="text-2xl font-semibold text-white">What You'll Learn</h1>

@@ -3,6 +3,14 @@
 @section('title', 'Edit Stat')
 
 @section('content')
+  @include('admin.partials.breadcrumb', [
+      'items' => [
+          ['label' => 'Admin', 'url' => route('admin.index')],
+          ['label' => 'Stats', 'url' => route('admin.stats.index')],
+          ['label' => 'Edit'],
+      ],
+  ])
+
   <div class="flex items-center justify-between">
     <div>
       <h1 class="text-2xl font-semibold text-white">Edit Stat</h1>

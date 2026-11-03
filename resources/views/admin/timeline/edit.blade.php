@@ -3,6 +3,14 @@
 @section('title', 'Edit Timeline Card')
 
 @section('content')
+  @include('admin.partials.breadcrumb', [
+      'items' => [
+          ['label' => 'Admin', 'url' => route('admin.index')],
+          ['label' => 'Timeline', 'url' => route('admin.timeline.index')],
+          ['label' => 'Edit Card'],
+      ],
+  ])
+
   <div class="flex items-center justify-between">
     <div>
       <h1 class="text-2xl font-semibold text-white">Edit Card</h1>

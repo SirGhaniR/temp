@@ -3,6 +3,14 @@
 @section('title', 'Edit Grade Header')
 
 @section('content')
+  @include('admin.partials.breadcrumb', [
+      'items' => [
+          ['label' => 'Admin', 'url' => route('admin.index')],
+          ['label' => 'Curriculum Table', 'url' => route('admin.curriculum-table.index')],
+          ['label' => 'Edit Grade Header'],
+      ],
+  ])
+
   <div class="flex items-center justify-between">
     <h1 class="text-2xl font-semibold text-white">Edit Grade Header</h1>
     <a class="text-xs text-muted hover:text-white" href="{{ route('admin.curriculum-table.index') }}">← Back</a>

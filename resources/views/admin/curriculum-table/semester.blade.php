@@ -3,6 +3,14 @@
 @section('title', 'Edit Semester')
 
 @section('content')
+  @include('admin.partials.breadcrumb', [
+      'items' => [
+          ['label' => 'Admin', 'url' => route('admin.index')],
+          ['label' => 'Curriculum Table', 'url' => route('admin.curriculum-table.index')],
+          ['label' => 'Semester'],
+      ],
+  ])
+
   <div class="flex items-center justify-between">
     <div>
       <p class="text-xs uppercase tracking-widest text-muted">{{ $semester->grade->title }}</p>
