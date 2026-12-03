@@ -42,6 +42,7 @@ Route::middleware('auth')->group(function () {
         Route::get('/timeline/{timeline}/edit', [TimelineCardController::class, 'edit'])->name('timeline.edit');
         Route::post('/timeline/{timeline}', [TimelineCardController::class, 'update'])->name('timeline.update');
         Route::delete('/timeline/{timeline}', [TimelineCardController::class, 'destroy'])->name('timeline.destroy');
+        Route::post('/timeline/steps/{step}', [TimelineCardController::class, 'updateStep'])->name('timeline.steps.update');
 
         Route::get('/partners', [PartnerController::class, 'index'])->name('partners.index');
         Route::post('/partners', [PartnerController::class, 'store'])->name('partners.store');

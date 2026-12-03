@@ -28,7 +28,19 @@
   @foreach ([1, 2, 3] as $step)
     @php
       $cards = $cardsByStep[$step] ?? collect();
-      $title = $step === 1 ? 'Make project' : ($step === 2 ? 'Deploy' : 'Achievements');
+
+      $timelineStep = $timelineSteps[$step] ?? null;
+
+      $title =
+          $timelineStep?->title ??
+          match ($step) {
+              1 => 'Make project',
+              2 => 'Deploy',
+              3 => 'Achievements',
+          };
+
+      $subtitle = $timelineStep?->subtitle ?? '';
+
       $canAdd = $canAddToStep[$step];
     @endphp
 
@@ -48,6 +60,34 @@
           </button>
         </form>
       </div>
+
+      <form class="surface-card mt-4 space-y-4 p-5" method="POST"
+        action="{{ route('admin.timeline.steps.update', $step) }}">
+        @csrf
+
+        <div>
+          <label class="mb-1 block text-xs text-muted" for="title-{{ $step }}">
+            Timeline Title
+          </label>
+
+          <input class="form-input" id="title-{{ $step }}" name="title" type="text"
+            value="{{ $title }}" maxlength="255" required>
+        </div>
+
+        <div>
+          <label class="mb-1 block text-xs text-muted" for="subtitle-{{ $step }}">
+            Timeline Subtitle
+          </label>
+
+          <textarea class="form-input" id="subtitle-{{ $step }}" name="subtitle" rows="2" maxlength="2000">{{ $subtitle }}</textarea>
+        </div>
+
+        <div class="flex justify-end">
+          <button class="btn-primary text-sm" type="submit">
+            Save Timeline Step
+          </button>
+        </div>
+      </form>
 
       <div class="mt-4 space-y-3">
         @forelse ($cards as $card)

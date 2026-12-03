@@ -29,9 +29,12 @@
 
         <div class="relative grid grid-cols-1 gap-8 md:grid-cols-2">
           <div class="opacity-0" data-timeline-number>
-            <p class="text-2xl font-semibold text-white">1. Make project</p>
-            <p class="mt-2 max-w-sm text-xs text-muted">Start with a problem you care about. Ship something small and
-              real.</p>
+            <p class="text-2xl font-semibold text-white">
+              1. {{ $timelineSteps[1]->title ?? 'Make project' }}
+            </p>
+            <p class="mt-2 max-w-sm text-xs text-muted">
+              {{ $timelineSteps[1]->subtitle ?? 'Start with a problem you care about. Ship something small and real.' }}
+            </p>
           </div>
           <div></div>
         </div>
@@ -51,8 +54,12 @@
 
         <div class="relative flex flex-col items-center justify-center text-center">
           <div class="opacity-0" data-timeline-number>
-            <p class="text-2xl font-semibold text-white">2. Deploy</p>
-            <p class="mt-2 text-xs text-muted">Get it out into the world.</p>
+            <p class="text-2xl font-semibold text-white">
+              2. {{ $timelineSteps[2]->title ?? 'Deploy' }}
+            </p>
+            <p class="mt-2 text-xs text-muted">
+              {{ $timelineSteps[2]->subtitle ?? 'Get it out into the world.' }}
+            </p>
           </div>
         </div>
 
@@ -66,8 +73,12 @@
 
         <div class="relative flex justify-end text-center">
           <div class="opacity-0" data-timeline-number>
-            <p class="text-2xl font-semibold text-white">3. Achievements</p>
-            <p class="mt-2 text-xs text-muted">Collect your digital trophies.</p>
+            <p class="text-2xl font-semibold text-white">
+              3. {{ $timelineSteps[3]->title ?? 'Achievements' }}
+            </p>
+            <p class="mt-2 text-xs text-muted">
+              {{ $timelineSteps[3]->subtitle ?? 'Collect your digital trophies.' }}
+            </p>
           </div>
         </div>
 

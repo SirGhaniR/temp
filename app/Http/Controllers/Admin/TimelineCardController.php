@@ -4,6 +4,7 @@ namespace App\Http\Controllers\Admin;
 
 use App\Http\Controllers\Controller;
 use App\Models\TimelineCard;
+use App\Models\TimelineStep;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Storage;
@@ -20,11 +21,19 @@ class TimelineCardController extends Controller
             ->get()
             ->groupBy('step');
 
+        $timelineSteps = TimelineStep::orderBy('step')
+            ->get()
+            ->keyBy('step');
+
         return view('admin.timeline.index', [
             'cardsByStep' => $cardsByStep,
+            'timelineSteps' => $timelineSteps,
             'maxPerStep' => self::MAX_PER_STEP,
             'canAddToStep' => collect([1, 2, 3])->mapWithKeys(
-                fn ($step) => [$step => ($cardsByStep[$step] ?? collect())->count() < self::MAX_PER_STEP]
+                fn ($step) => [
+                    $step => ($cardsByStep[$step] ?? collect())->count()
+                        < self::MAX_PER_STEP,
+                ]
             ),
         ]);
     }
@@ -107,5 +116,27 @@ class TimelineCardController extends Controller
         return redirect()
             ->route('admin.timeline.index')
             ->with('status', 'Timeline card deleted.');
+    }
+
+    public function updateStep(Request $request, int $step): RedirectResponse
+    {
+        abort_unless(in_array($step, [1, 2, 3], true), 404);
+
+        $validated = $request->validate([
+            'title' => ['required', 'string', 'max:255'],
+            'subtitle' => ['nullable', 'string', 'max:2000'],
+        ]);
+
+        TimelineStep::updateOrCreate(
+            ['step' => $step],
+            [
+                'title' => $validated['title'],
+                'subtitle' => $validated['subtitle'] ?? null,
+            ]
+        );
+
+        return redirect()
+            ->route('admin.timeline.index')
+            ->with('status', "Timeline step {$step} updated successfully.");
     }
 }
