@@ -117,3 +117,12 @@
         opacity: 0.4;
     }
 }
+
+#hero-title {
+    transition: opacity 0.2s ease, transform 0.2s ease;
+}
+
+#hero-title.title-exit {
+    opacity: 0;
+    transform: translateY(20px);
+}

@@ -2,8 +2,8 @@
   id="get-started" style="background-image: url('{{ asset('images/bg-top.png') }}');">
   <div class="relative mx-auto grid max-w-7xl items-center gap-14 px-6 py-24 md:grid-cols-2 md:py-32">
     <div>
-      <h1 class="text-3xl font-semibold leading-relaxed text-white sm:text-4xl md:text-5xl">
-        Master the Future
+      <h1 id="hero-title" class="text-3xl font-semibold leading-relaxed text-white sm:text-4xl md:text-5xl">
+        Masa Depan Digital!
       </h1>
 
       <p class="mt-6 max-w-md text-sm leading-tight text-muted">
