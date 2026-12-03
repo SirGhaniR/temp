@@ -31,15 +31,8 @@
 
       $timelineStep = $timelineSteps[$step] ?? null;
 
-      $title =
-          $timelineStep?->title ??
-          match ($step) {
-              1 => 'Make project',
-              2 => 'Deploy',
-              3 => 'Achievements',
-          };
-
-      $subtitle = $timelineStep?->subtitle ?? '';
+      $title = $timelineStep->title;
+      $subtitle = $timelineStep->subtitle;
 
       $canAdd = $canAddToStep[$step];
     @endphp
@@ -141,4 +134,53 @@
       </div>
     </div>
   @endforeach
+
+  @php
+    $timelineContent = $timelineSteps[1] ?? null;
+  @endphp
+
+  <div class="mt-10">
+    <div class="flex items-center justify-between">
+      <h2 class="text-xs font-semibold uppercase tracking-widest text-muted">
+        Additional Timeline Text
+      </h2>
+    </div>
+
+    <form class="surface-card mt-4 space-y-4 p-5" action="{{ route('admin.timeline.extra-text.update') }}"
+      method="POST">
+      @csrf
+
+      <div>
+        <label class="mb-1 block text-xs text-muted" for="intro-text">
+          Intro Text
+        </label>
+
+        <textarea class="form-input" id="intro-text" name="intro_text" rows="3" maxlength="2000" required>{{ old('intro_text', $timelineContent->intro_text ?? "Doing nothing? Let's build some innovation or big project for a better life. :)") }}</textarea>
+      </div>
+
+      <div>
+        <label class="mb-1 block text-xs text-muted" for="beginner-title">
+          Beginner Heading
+        </label>
+
+        <input class="form-input" id="beginner-title" name="beginner_title" type="text"
+          value="{{ old('beginner_title', $timelineContent->beginner_title ?? 'New to coding?') }}" maxlength="255"
+          required>
+      </div>
+
+      <div>
+        <label class="mb-1 block text-xs text-muted" for="beginner-text">
+          Beginner Description
+        </label>
+
+        <textarea class="form-input" id="beginner-text" name="beginner_text" rows="2" maxlength="2000" required>{{ old('beginner_text', $timelineContent->beginner_text ?? "Don't worry, we have guides for complete beginners!") }}</textarea>
+      </div>
+
+      <div class="flex justify-end">
+        <button class="btn-primary text-sm" type="submit">
+          Save Timeline Text
+        </button>
+      </div>
+    </form>
+  </div>
 @endsection

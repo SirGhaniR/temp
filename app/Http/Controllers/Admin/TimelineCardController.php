@@ -139,4 +139,22 @@ class TimelineCardController extends Controller
             ->route('admin.timeline.index')
             ->with('status', "Timeline step {$step} updated successfully.");
     }
+
+    public function updateExtraText(Request $request)
+    {
+        $validated = $request->validate([
+            'intro_text' => ['required', 'string', 'max:2000'],
+            'beginner_title' => ['required', 'string', 'max:255'],
+            'beginner_text' => ['required', 'string', 'max:2000'],
+        ]);
+
+        TimelineStep::updateOrCreate(
+            ['step' => 1],
+            $validated
+        );
+
+        return redirect()
+            ->back()
+            ->with('status', 'Timeline text updated successfully!');
+    }
 }

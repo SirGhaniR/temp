@@ -10,8 +10,9 @@
     </div>
   </div>
 
-  <p class="mt-4 text-center text-sm text-muted">Doing nothing? Let's build some innovation or big project for a better
-    life. :)</p>
+  <p class="mt-4 text-center text-sm text-muted">
+    {{ $timelineSteps[1]->intro_text }}
+  </p>
 
   <div class="relative mx-auto max-w-6xl px-6">
     <div class="relative mt-16">
@@ -30,10 +31,10 @@
         <div class="relative grid grid-cols-1 gap-8 md:grid-cols-2">
           <div class="opacity-0" data-timeline-number>
             <p class="text-2xl font-semibold text-white">
-              1. {{ $timelineSteps[1]->title ?? 'Make project' }}
+              1. {{ $timelineSteps[1]->title }}
             </p>
             <p class="mt-2 max-w-sm text-xs text-muted">
-              {{ $timelineSteps[1]->subtitle ?? 'Start with a problem you care about. Ship something small and real.' }}
+              {{ $timelineSteps[1]->subtitle }}
             </p>
           </div>
           <div></div>
@@ -48,17 +49,21 @@
         </div>
 
         <div class="relative my-8 flex flex-col items-center justify-center text-center md:my-12">
-          <p class="text-sm font-medium text-white">New to coding?</p>
-          <p class="mt-2 text-xs text-muted">Don't worry, we have guides for complete beginners!</p>
+          <p class="text-sm font-medium text-white">
+            {{ $timelineSteps[1]->beginner_title }}
+          </p>
+          <p class="mt-2 text-xs text-muted">
+            {{ $timelineSteps[1]->beginner_text }}
+          </p>
         </div>
 
         <div class="relative flex flex-col items-center justify-center text-center">
           <div class="opacity-0" data-timeline-number>
             <p class="text-2xl font-semibold text-white">
-              2. {{ $timelineSteps[2]->title ?? 'Deploy' }}
+              2. {{ $timelineSteps[2]->title }}
             </p>
             <p class="mt-2 text-xs text-muted">
-              {{ $timelineSteps[2]->subtitle ?? 'Get it out into the world.' }}
+              {{ $timelineSteps[2]->subtitle }}
             </p>
           </div>
         </div>
@@ -74,10 +79,10 @@
         <div class="relative flex justify-end text-center">
           <div class="opacity-0" data-timeline-number>
             <p class="text-2xl font-semibold text-white">
-              3. {{ $timelineSteps[3]->title ?? 'Achievements' }}
+              3. {{ $timelineSteps[3]->title }}
             </p>
             <p class="mt-2 text-xs text-muted">
-              {{ $timelineSteps[3]->subtitle ?? 'Collect your digital trophies.' }}
+              {{ $timelineSteps[3]->subtitle }}
             </p>
           </div>
         </div>

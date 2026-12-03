@@ -14,6 +14,9 @@ class TimelineStepSeeder extends Seeder
                 'step' => 1,
                 'title' => 'Make project',
                 'subtitle' => 'Start with a problem you care about. Ship something small and real.',
+                'intro_text' => "Doing nothing? Let's build some innovation or big project for a better life. :)",
+                'beginner_title' => 'New to coding?',
+                'beginner_text' => "Don't worry, we have guides for complete beginners!",
             ],
             [
                 'step' => 2,
@@ -30,10 +33,7 @@ class TimelineStepSeeder extends Seeder
         foreach ($steps as $step) {
             TimelineStep::updateOrCreate(
                 ['step' => $step['step']],
-                [
-                    'title' => $step['title'],
-                    'subtitle' => $step['subtitle'],
-                ]
+                $step
             );
         }
     }

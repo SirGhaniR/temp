@@ -10,6 +10,9 @@ class TimelineStep extends Model
         'step',
         'title',
         'subtitle',
+        'intro_text',
+        'beginner_title',
+        'beginner_text',
     ];
 
     protected $casts = [
